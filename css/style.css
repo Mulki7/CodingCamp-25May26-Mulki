@@ -1,0 +1,692 @@
+/* =============================================
+   Google Font — Plus Jakarta Sans
+   ============================================= */
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+/* =============================================
+   CSS VARIABLES — Light Mode
+   ============================================= */
+:root {
+  --bg-page:          #EEF1F8;
+  --bg-card:          #FFFFFF;
+  --bg-header:        #0F1535;
+  --bg-input:         #F4F6FB;
+
+  --text-primary:     #0F1535;
+  --text-secondary:   #64748B;
+  --text-muted:       #A0ABBE;
+  --text-header:      #FFFFFF;
+
+  --accent:           #3B6DD8;
+  --accent-hover:     #2F5BBF;
+  --accent-light:     #EBF1FB;
+  --accent-light-txt: #3B6DD8;
+
+  --balance-bg:       #0F1535;
+  --balance-txt:      #FFFFFF;
+  --balance-sub:      rgba(255,255,255,0.5);
+
+  --border:           #E2E8F0;
+  --border-focus:     #3B6DD8;
+  --shadow-sm:        0 1px 4px rgba(15,21,53,0.06);
+  --shadow-md:        0 2px 12px rgba(15,21,53,0.08);
+  --shadow-focus:     0 0 0 3px rgba(59,109,216,0.18);
+
+  --error:            #E53E3E;
+
+  --delete-bg:        #FEF2F2;
+  --delete-txt:       #DC2626;
+  --delete-hover-bg:  #FEE2E2;
+  --delete-border:    #FECACA;
+
+  --month-row-hover:  #F8FAFF;
+
+  --radius-sm:        6px;
+  --radius:           12px;
+  --transition:       0.18s ease;
+}
+
+/* =============================================
+   Dark Mode
+   ============================================= */
+body.dark {
+  --bg-page:          #07091A;
+  --bg-card:          #0F1535;
+  --bg-header:        #060A18;
+  --bg-input:         #1A2236;
+
+  --text-primary:     #E2E8F5;
+  --text-secondary:   #7B8FAD;
+  --text-muted:       #3D4F6B;
+  --text-header:      #E2E8F5;
+
+  --accent:           #5B8DEF;
+  --accent-hover:     #4A7ADE;
+  --accent-light:     #162040;
+  --accent-light-txt: #7AAAF5;
+
+  --balance-bg:       #0A0F28;
+  --balance-txt:      #E2E8F5;
+  --balance-sub:      rgba(226,232,245,0.45);
+
+  --border:           #1C2A42;
+  --border-focus:     #5B8DEF;
+  --shadow-sm:        0 1px 4px rgba(0,0,0,0.35);
+  --shadow-md:        0 2px 12px rgba(0,0,0,0.45);
+  --shadow-focus:     0 0 0 3px rgba(91,141,239,0.22);
+
+  --error:            #FC8181;
+
+  --delete-bg:        #2A1010;
+  --delete-txt:       #FC8181;
+  --delete-hover-bg:  #3A1515;
+  --delete-border:    #5A2020;
+
+  --month-row-hover:  #131D35;
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color var(--transition), color var(--transition);
+  min-height: 100vh;
+  /* Scale everything down ~25% vs previous — targets comfortable 100% view */
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.app-header {
+  background: var(--bg-header);
+  color: var(--text-header);
+  padding: 0 1.25rem;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.05), 0 4px 24px rgba(0,0,0,0.3);
+}
+
+.app-header h1 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--text-header);
+}
+
+.theme-toggle {
+  background: rgba(255,255,255,0.08);
+  border: 1.5px solid rgba(255,255,255,0.14);
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background var(--transition), transform var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.theme-toggle:hover {
+  background: rgba(255,255,255,0.15);
+  transform: rotate(18deg);
+}
+
+/* =============================================
+   DASHBOARD — 2-COLUMN LAYOUT
+   ============================================= */
+.dashboard {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: 1fr auto;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem 1rem 2rem;
+  align-items: stretch;
+}
+
+/* LEFT COLUMN — stacks vertically, fills full height of dashboard row */
+.col-left {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Form card grows to fill leftover space so col-left matches col-right height */
+.col-left .form-section {
+  flex: 1;
+}
+
+/* RIGHT COLUMN — stacks vertically */
+.col-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Transaction card grows to fill available height */
+.col-right .transaction-section {
+  flex: 1;
+}
+
+/* BOTTOM ROW inside right column: Chart + Monthly side by side, equal height */
+.bottom-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: stretch;
+}
+
+/* =============================================
+   CARD BASE
+   ============================================= */
+.card {
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  padding: 1rem 1.1rem;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--border);
+  transition: background-color var(--transition), border-color var(--transition);
+}
+
+.card h2 {
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+/* =============================================
+   BALANCE CARD
+   ============================================= */
+.balance-card {
+  background: var(--balance-bg);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.1rem;
+  text-align: center;
+  border: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.25);
+  position: relative;
+  overflow: hidden;
+}
+
+.balance-card::before {
+  content: '';
+  position: absolute;
+  top: -40px; right: -40px;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: rgba(59,109,216,0.15);
+  pointer-events: none;
+}
+
+.balance-label {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--balance-sub);
+  margin-bottom: 0.35rem;
+}
+
+.balance-amount {
+  font-size: 2rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--balance-txt);
+  line-height: 1.1;
+}
+
+/* =============================================
+   FORM SECTION
+   ============================================= */
+.form-section h2 {
+  margin-bottom: 0.85rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.65rem;
+}
+
+.form-group label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.45rem 0.75rem;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  font-family: inherit;
+  font-weight: 500;
+  background: var(--bg-input);
+  color: var(--text-primary);
+  transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+  outline: none;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='7' viewBox='0 0 11 7'%3E%3Cpath d='M1 1l4.5 4.5L10 1' stroke='%2364748B' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  padding-right: 2.25rem;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
+  background: var(--bg-card);
+}
+
+input::placeholder {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.75rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), box-shadow var(--transition), transform var(--transition);
+}
+
+.btn:active { transform: scale(0.97); }
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  width: 100%;
+  margin-top: 0.3rem;
+  padding: 0.55rem;
+  box-shadow: 0 2px 10px rgba(59,109,216,0.35);
+  font-size: 0.78rem;
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 4px 16px rgba(59,109,216,0.45);
+}
+
+.btn-secondary {
+  background: var(--accent-light);
+  color: var(--accent-light-txt);
+  border: 1px solid var(--accent-light);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+}
+
+.btn-sm {
+  padding: 0.22rem 0.6rem;
+  font-size: 0.68rem;
+  border-radius: 5px;
+}
+
+/* =============================================
+   ERROR MESSAGE
+   ============================================= */
+.error-msg {
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--error);
+  min-height: 0.9rem;
+  margin-top: 0.2rem;
+}
+
+/* =============================================
+   CUSTOM CATEGORY SECTION (standalone card)
+   ============================================= */
+.custom-category-section h2 {
+  margin-bottom: 0.7rem;
+}
+
+.custom-category-row {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.custom-category-row input {
+  flex: 1;
+}
+
+/* =============================================
+   TRANSACTION LIST
+   ============================================= */
+.transaction-section h2 {
+  margin-bottom: 0.7rem;
+}
+
+.transaction-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  /* Fixed height — always shows ~5 items worth of space regardless of data volume */
+  height: 300px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.transaction-list::-webkit-scrollbar { width: 4px; }
+.transaction-list::-webkit-scrollbar-track { background: transparent; }
+.transaction-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+
+/* Divider between items instead of gap */
+.transaction-item + .transaction-item {
+  border-top: 1px solid var(--border);
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  padding: 0.6rem 0.25rem;
+  gap: 0.6rem;
+  transition: background var(--transition);
+}
+
+.transaction-item:hover {
+  background: var(--month-row-hover);
+  border-radius: 6px;
+}
+
+.transaction-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.transaction-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  color: var(--text-primary);
+}
+
+/* Meta: "Category · Date" as a compact pill */
+.transaction-meta {
+  background: var(--accent-light);
+  color: var(--accent-light-txt);
+  padding: 0.1rem 0.5rem;
+  border-radius: 99px;
+  width: fit-content;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.transaction-amount {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+  flex-shrink: 0;
+}
+
+.btn-delete {
+  background: var(--delete-bg);
+  color: var(--delete-txt);
+  border: 1px solid var(--delete-border);
+  border-radius: 5px;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.65rem;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--transition), border-color var(--transition);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-delete:hover {
+  background: var(--delete-hover-bg);
+}
+
+/* =============================================
+   CHART SECTION
+   ============================================= */
+.chart-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.chart-section h2 {
+  margin-bottom: 0.7rem;
+}
+
+.chart-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+}
+
+#spendingChart {
+  max-width: 100%;
+  max-height: 220px;
+}
+
+/* =============================================
+   MONTHLY SUMMARY
+   ============================================= */
+.monthly-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.monthly-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0;
+}
+
+.monthly-header h2 {
+  margin-bottom: 0;
+}
+
+.monthly-content {
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.7rem;
+}
+
+.monthly-content.hidden {
+  display: none;
+}
+
+/* Each month is a flat row — no nested card */
+.month-group {
+  border-bottom: 1px solid var(--border);
+}
+
+.month-group:last-child {
+  border-bottom: none;
+}
+
+.month-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem 0;
+  font-weight: 700;
+  font-size: 0.75rem;
+  color: var(--text-primary);
+}
+
+.month-title span:last-child {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+/* Category breakdown rows — indented, smaller */
+.month-categories {
+  padding: 0 0 0.5rem 0.65rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.month-cat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.68rem;
+  color: var(--text-secondary);
+  padding: 0.1rem 0;
+}
+
+.month-cat-row span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.month-cat-row span:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.55;
+  flex-shrink: 0;
+}
+
+.month-cat-row span:last-child {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+/* =============================================
+   EMPTY STATE
+   ============================================= */
+.empty-state {
+  color: var(--text-muted);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-align: center;
+  padding: 1rem 0;
+}
+
+.chart-empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+
+@media (max-width: 860px) {
+  .dashboard {
+    grid-template-columns: 200px 1fr;
+  }
+}
+
+@media (max-width: 720px) {
+  .dashboard {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    align-items: start;
+  }
+
+  .col-left {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .col-left .form-section {
+    flex: unset;
+    grid-column: 1 / -1;
+  }
+
+  .balance-card {
+    grid-column: 1 / -1;
+  }
+
+  .bottom-row {
+    grid-template-columns: 1fr;
+  }
+
+  .col-right .transaction-section {
+    flex: unset;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard {
+    padding: 0.75rem 0.75rem 2rem;
+  }
+
+  .col-left {
+    grid-template-columns: 1fr;
+  }
+
+  .balance-amount {
+    font-size: 1.75rem;
+  }
+
+  .app-header {
+    padding: 0 1rem;
+  }
+}
